@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.xcodeproj/
+DerivedData/
+.env
+.env.*
+*.db
+*.sqlite*
+profiles/
+storage_state.json
+cookies.json

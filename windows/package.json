@@ -1,0 +1,31 @@
+{
+  "name": "muse-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first Muse account manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "electron . --self-test",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.aaronkino.musemanager",
+    "productName": "Muse Manager",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

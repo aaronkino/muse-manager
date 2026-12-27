@@ -1,0 +1,28 @@
+name: Validate
+on: [push, pull_request]
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: windows/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Muse-Manager-Windows
+          path: windows/dist/*.exe
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: cd ios && xcodegen generate && xcodebuild -project MuseManager.xcodeproj -scheme MuseManager -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
