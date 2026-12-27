@@ -6,7 +6,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "test": "electron . --self-test",
+    "test": "node self-test.cjs",
     "dist": "electron-builder --win nsis"
   },
   "devDependencies": {

@@ -4,8 +4,8 @@ const os = require('node:os');
 const path = require('node:path');
 const {randomUUID} = require('node:crypto');
 const HOME='https://muse.ai/';
-const TEST=process.argv.includes('--self-test');
-if(TEST) app.setPath('userData',fs.mkdtempSync(path.join(os.tmpdir(),'muse-manager-test-')));
+const TEST=process.argv.includes('--self-test-write')||process.argv.includes('--self-test-read');
+if(TEST){const d=process.env.MUSE_TEST_DATA;if(!d||!path.resolve(d).startsWith(path.join(os.tmpdir(),'muse-manager-test-')))throw new Error('Test data folder required');app.setPath('userData',d)}
 const idOK=id=>typeof id==='string'&&/^[0-9a-f-]{36}$/.test(id);
 const validName=n=>typeof n==='string'&&n.trim().length>0&&n.trim().length<=60;
 let main, activeView, accounts=[], selected=null;
@@ -46,7 +46,7 @@ async function selfTest(){
  const assert=require('node:assert/strict');
  const a=session.fromPartition('persist:synthetic-a'), b=session.fromPartition('persist:synthetic-b');
  const key={url:'https://example.test/',name:'synthetic',value:'a',expirationDate:Math.floor(Date.now()/1000)+3600};
- await a.cookies.set(key);await b.cookies.set({...key,value:'b'});await a.cookies.flushStore();await b.cookies.flushStore();
+ if(process.argv.includes('--self-test-write')){await a.cookies.set(key);await b.cookies.set({...key,value:'b'});await a.cookies.flushStore();await b.cookies.flushStore()}
  assert.equal((await a.cookies.get({name:'synthetic'}))[0].value,'a');assert.equal((await b.cookies.get({name:'synthetic'}))[0].value,'b');
  assert.notEqual(a.storagePath,b.storagePath);assert.equal(a.isPersistent(),true);assert.equal(b.isPersistent(),true);
  console.log('PASS: isolated persistent account sessions (synthetic cookies only)');app.exit(0);
